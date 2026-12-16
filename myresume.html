@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mahak - Resume</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+
+    body {
+      background: #e5e5e5;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    /* A4 Page Size */
+    .resume-container {
+      width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      display: grid;
+      grid-template-columns: 34% 66%;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    }
+
+    /* Left Sidebar (Dark & Gold Theme) */
+    .sidebar {
+      background: #141414;
+      color: #f5f5f5;
+      padding: 30px 22px;
+    }
+
+    .name-box {
+      border-bottom: 2px solid #d4af37;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+
+    .name-box h1 {
+      font-size: 26px;
+      letter-spacing: 1px;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .name-box .sub-name {
+      font-size: 13px;
+      color: #a3a3a3;
+      margin-top: 2px;
+    }
+
+    .role-badge {
+      display: inline-block;
+      background: #d4af37;
+      color: #000000;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-top: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .side-section {
+      margin-bottom: 24px;
+    }
+
+    .side-title {
+      color: #d4af37;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .contact-item {
+      font-size: 12px;
+      margin-bottom: 8px;
+      color: #e0e0e0;
+      word-break: break-word;
+    }
+
+    .contact-item strong {
+      color: #d4af37;
+      display: block;
+      font-size: 10.5px;
+      text-transform: uppercase;
+    }
+
+    .skill-group {
+      margin-bottom: 12px;
+    }
+
+    .skill-group-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 5px;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .pill {
+      background: #262626;
+      border: 1px solid #383838;
+      color: #f0f0f0;
+      font-size: 10.5px;
+      padding: 3px 7px;
+      border-radius: 3px;
+    }
+
+    /* Right Main Content */
+    .main {
+      padding: 30px 28px;
+      color: #222222;
+    }
+
+    .main-section {
+      margin-bottom: 22px;
+    }
+
+    .main-title {
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #141414;
+      border-bottom: 2px solid #d4af37;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .summary-text {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #444444;
+    }
+
+    .item-block {
+      margin-bottom: 14px;
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 3px;
+    }
+
+    .item-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #111111;
+    }
+
+    .item-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: #8a6d14;
+      background: #fbf6e6;
+      padding: 2px 7px;
+      border-radius: 3px;
+    }
+
+    .item-sub {
+      font-size: 12px;
+      color: #666666;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    ul.clean-list {
+      padding-left: 16px;
+      font-size: 12px;
+      color: #333333;
+      line-height: 1.5;
+    }
+
+    ul.clean-list li {
+      margin-bottom: 4px;
+    }
+
+    /* Highlights Strip */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: #f9f8f4;
+      border-left: 3px solid #d4af37;
+      padding: 8px 10px;
+    }
+
+    .stat-num {
+      font-size: 15px;
+      font-weight: 700;
+      color: #141414;
+    }
+
+    .stat-label {
+      font-size: 10.5px;
+      color: #555555;
+    }
+
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+      }
+      .resume-container {
+        box-shadow: none;
+        width: 100%;
+        min-height: 100vh;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="resume-container">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="name-box">
+        <h1>MAHAK</h1>
+        <div class="sub-name">(Kuldeep Kaur)</div>
+        <div class="role-badge">Digital Marketer & Web Designer</div>
+      </div>
+
+      <div class="side-section">
+        <div class="side-title">Contact</div>
+        <div class="contact-item">
+          <strong>Location</strong>
+          New Delhi, India
+        </div>
+        <div class="contact-item">
+          <strong>Phone</strong>
+          +91 00000 00000
+        </div>
+        <div class="contact-item">
+          <strong>Email</strong>
+          your-email@example.com
+        </div>
+        <div class="contact-item">
+          <strong>Live Portfolio</strong>
+          your-portfolio.netlify.app
+        </div>
+        <div class="contact-item">
+          <strong>LinkedIn</strong>
+          linkedin.com/in/yourprofile
+        </div>
+      </div>
+
+      <div class="side-section">
+        <div class="side-title">Core Skills</div>
+        
+        <div class="skill-group">
+          <div class="skill-group-title">SEO & Marketing</div>
+          <div class="pills">
+            <span class="pill">On-Page SEO</span>
+            <span class="pill">Off-Page SEO</span>
+            <span class="pill">Keyword Research</span>
+            <span class="pill">Flipkart/Amazon Ads</span>
+            <span class="pill">Social SEO</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-title">Web Development</div>
+          <div class="pills">
+            <span class="pill">HTML5</span>
+            <span class="pill">CSS3</span>
+            <span class="pill">JavaScript</span>
+            <span class="pill">Bootstrap</span>
+            <span class="pill">WordPress</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-title">Design & Tools</div>
+          <div class="pills">
+            <span class="pill">Canva</span>
+            <span class="pill">InShot / YouCut</span>
+            <span class="pill">GitHub</span>
+            <span class="pill">Netlify</span>
+            <span class="pill">MS Excel</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-section">
+        <div class="side-title">Languages</div>
+        <div class="pills">
+          <span class="pill">English</span>
+          <span class="pill">Hindi</span>
+          <span class="pill">Punjabi</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Main Section -->
+    <main class="main">
+      
+      <div class="main-section">
+        <div class="main-title">Profile Summary</div>
+        <p class="summary-text">
+          Growth-focused Digital Marketer and Web Designer blending <strong>1 year of B2C sales & counseling experience</strong> with practical skills in <strong>SEO, WordPress, HTML/CSS, and E-commerce</strong>. Proven ability to build responsive websites, optimize online product listings, and create conversion-driven content.
+        </p>
+      </div>
+
+      <!-- Quick Highlights -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-num">1 Year</div>
+          <div class="stat-label">Sales & Lead Conversion</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">3+ Brands</div>
+          <div class="stat-label">Web & E-Com Managed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">6 Months</div>
+          <div class="stat-label">Fast-Track DM & Web</div>
+        </div>
+      </div>
+
+      <!-- Projects -->
+      <div class="main-section">
+        <div class="main-title">Key Projects & Brand Work</div>
+
+        <div class="item-block">
+          <div class="item-header">
+            <span class="item-title">Confiura (@trendyfinds26_20)</span>
+            <span class="item-tag">E-Commerce & Social SEO</span>
+          </div>
+          <ul class="clean-list">
+            <li>Managed listings, keyword-optimized titles, and CPC ad campaigns on Flipkart, Amazon & Meesho.</li>
+            <li>Scheduled SEO-focused YouTube Shorts & Instagram Reels with custom alt text and tags for organic reach.</li>
+          </ul>
+        </div>
+
+        <div class="item-block">
+          <div class="item-header">
+            <span class="item-title">Heer Gemstone & K&K Food</span>
+            <span class="item-tag">Web Design & Branding</span>
+          </div>
+          <ul class="clean-list">
+            <li>Built and deployed responsive HTML5/CSS3 websites using GitHub and Netlify.</li>
+            <li>Designed cohesive brand identity assets, promotional menus, and visiting cards in Canva.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Experience -->
+      <div class="main-section">
+        <div class="main-title">Work Experience</div>
+
+        <div class="item-block">
+          <div class="item-header">
+            <span class="item-title">Academic Counselor (Sales)</span>
+            <span class="item-tag">5 Months</span>
+          </div>
+          <div class="item-sub">Aakash Educational Services</div>
+          <ul class="clean-list">
+            <li>Guided students and parents on courses, converting inbound/outbound leads into enrollments.</li>
+          </ul>
+        </div>
+
+        <div class="item-block">
+          <div class="item-header">
+            <span class="item-title">Tele Counselor (Sales)</span>
+            <span class="item-tag">7 Months</span>
+          </div>
+          <div class="item-sub">SkillCircle</div>
+          <ul class="clean-list">
+            <li>Handled consultative sales calls, follow-ups, and CRM tracking to consistently meet admission targets.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Education -->
+      <div class="main-section" style="margin-bottom: 0;">
+        <div class="main-title">Training & Certification</div>
+        <div class="item-block" style="margin-bottom: 0;">
+          <div class="item-header">
+            <span class="item-title">Digital Marketing & Web Development Program</span>
+            <span class="item-tag">Completed in 6 Months</span>
+          </div>
+          <div class="item-sub">On-Page/Off-Page SEO • HTML, CSS, JS, Bootstrap • WordPress • Video Editing</div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+</body>
+</html>

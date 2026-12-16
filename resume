@@ -1,0 +1,804 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Kuldeep Kour - Digital Marketing, SEO and Web Skills Portfolio">
+<title>Kuldeep Kour | Digital Marketing Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f5f7fb;
+    color: #263244;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.navbar {
+    background: #101827;
+    padding: 18px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #f07850;
+}
+
+.nav-links {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.nav-links a:hover {
+    color: #f07850;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(120deg, #101827, #253955);
+    color: white;
+    padding: 90px 0;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1.5fr 0.8fr;
+    align-items: center;
+    gap: 40px;
+}
+
+.hero-label {
+    color: #ff987b;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.hero h1 span {
+    color: #ff987b;
+}
+
+.hero p {
+    color: #dce4ef;
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 23px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 5px 8px 5px 0;
+}
+
+.btn-primary {
+    background: #e85d3f;
+    color: white;
+}
+
+.btn-outline {
+    border: 1px solid white;
+    color: white;
+}
+
+.profile-card {
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 18px;
+    padding: 30px;
+    text-align: center;
+}
+
+.avatar {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    background: #ffe1d7;
+    color: #b43b27;
+    display: grid;
+    place-items: center;
+    margin: auto auto 15px;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.profile-card h2 {
+    font-size: 22px;
+}
+
+.profile-card p {
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 70px 0;
+}
+
+.section-heading {
+    margin-bottom: 30px;
+}
+
+.section-heading small {
+    color: #e85d3f;
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: 34px;
+    color: #101827;
+    margin-top: 5px;
+}
+
+.section-heading p {
+    color: #657184;
+    max-width: 700px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    border: 1px solid #e5eaf1;
+    box-shadow: 0 8px 25px rgba(16,24,39,0.05);
+}
+
+.card h3 {
+    color: #101827;
+    margin-bottom: 10px;
+}
+
+/* COURSE HIGHLIGHT */
+
+.course-section {
+    background: #fff;
+}
+
+.course-card {
+    background: linear-gradient(120deg, #fff0eb, #ffffff);
+    border-left: 5px solid #e85d3f;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(16,24,39,0.06);
+}
+
+.course-badge {
+    display: inline-block;
+    background: #e85d3f;
+    color: white;
+    padding: 7px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 14px;
+}
+
+.course-card h3 {
+    font-size: 25px;
+    color: #101827;
+    margin-bottom: 10px;
+}
+
+.course-card p {
+    color: #596579;
+    margin-bottom: 15px;
+}
+
+.course-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.course-topics span {
+    background: white;
+    border: 1px solid #f2c9bc;
+    color: #a5412e;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+/* ABOUT */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 25px;
+}
+
+.about-text {
+    color: #657184;
+}
+
+.facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.fact {
+    background: #fff0eb;
+    padding: 18px;
+    border-radius: 10px;
+}
+
+.fact strong {
+    display: block;
+    font-size: 20px;
+    color: #e85d3f;
+}
+
+.fact span {
+    font-size: 12px;
+    color: #657184;
+}
+
+/* SKILLS */
+
+.skills-section {
+    background: white;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.skill-card {
+    background: #f8f9fc;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #e5eaf1;
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.skill-card h3 {
+    color: #101827;
+    margin-bottom: 8px;
+    font-size: 17px;
+}
+
+.skill-card p {
+    color: #657184;
+    font-size: 14px;
+}
+
+/* EXPERIENCE */
+
+.experience-list {
+    display: grid;
+    gap: 18px;
+}
+
+.experience-item {
+    border-left: 4px solid #e85d3f;
+    padding: 5px 0 5px 20px;
+}
+
+.experience-item h3 {
+    color: #101827;
+}
+
+.experience-item strong {
+    color: #e85d3f;
+    font-size: 14px;
+}
+
+.experience-item p {
+    color: #657184;
+    margin-top: 7px;
+}
+
+/* PROJECTS */
+
+.projects-section {
+    background: white;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.project-card {
+    background: #f8f9fc;
+    border: 1px solid #e5eaf1;
+    border-radius: 12px;
+    padding: 23px;
+}
+
+.project-card h3 {
+    color: #101827;
+    margin: 10px 0;
+}
+
+.project-card p {
+    color: #657184;
+    font-size: 14px;
+}
+
+.project-number {
+    color: #e85d3f;
+    font-weight: bold;
+}
+
+/* CONTACT */
+
+.contact-section {
+    background: #101827;
+    color: white;
+}
+
+.contact-section h2 {
+    color: white;
+}
+
+.contact-section p {
+    color: #dce4ef;
+}
+
+.contact-box {
+    background: rgba(255,255,255,0.08);
+    padding: 25px;
+    border-radius: 14px;
+    margin-top: 20px;
+}
+
+.contact-box p {
+    margin: 10px 0;
+}
+
+footer {
+    background: #0b111c;
+    color: #bdc7d5;
+    text-align: center;
+    padding: 22px;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 800px) {
+    .hero-content,
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-grid,
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+}
+
+@media(max-width: 600px) {
+    .nav-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .skills-grid,
+    .projects-grid,
+    .facts {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 60px 0;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+    <div class="container nav-content">
+        <div class="logo">KULDEEP <span>KOUR</span></div>
+
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#course">Course</a>
+            <a href="#skills">Skills</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+    <div class="container hero-content">
+
+        <div>
+            <div class="hero-label">Digital Marketing | SEO Professional</div>
+
+            <h1>Hello, I'm <span>Kuldeep Kour</span></h1>
+
+            <p>
+                Aspiring Digital Marketing Professional with a
+                1-Year Digital Marketing Course and practical learning
+                in SEO, website development, content optimisation
+                and video editing.
+            </p>
+
+            <a href="#projects" class="btn btn-primary">Explore My Work</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+
+        <div class="profile-card">
+            <div class="avatar">KK</div>
+            <h2>Kuldeep Kour</h2>
+            <p>Digital Marketing & SEO</p>
+            <p>SEO | Website Skills | Video Editing</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- COURSE HIGHLIGHT -->
+
+<section class="course-section" id="course">
+    <div class="container">
+
+        <div class="section-heading">
+            <small>My Professional Training</small>
+            <h2>Digital Marketing Course</h2>
+            <p>My key learning and professional development area.</p>
+        </div>
+
+        <div class="course-card">
+
+            <span class="course-badge">1-YEAR COURSE</span>
+
+            <h3>Digital Marketing & SEO Training</h3>
+
+            <p>
+                I have undertaken a one-year Digital Marketing course
+                focused on developing foundational knowledge and skills
+                in search engine optimisation, website basics,
+                digital content and online marketing.
+            </p>
+
+            <div class="course-topics">
+                <span>Digital Marketing Fundamentals</span>
+                <span>On-Page SEO</span>
+                <span>Off-Page SEO</span>
+                <span>Keyword Research</span>
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript Basics</span>
+                <span>Video Editing</span>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+    <div class="container">
+
+        <div class="section-heading">
+            <small>Get to know me</small>
+            <h2>About Me</h2>
+        </div>
+
+        <div class="about-grid">
+
+            <div class="card">
+                <h3>Professional Introduction</h3>
+
+                <p class="about-text">
+                    I am an aspiring Digital Marketing professional
+                    with a one-year course background in Digital
+                    Marketing and SEO. I have learned the fundamentals
+                    of On-Page SEO, Off-Page SEO, keyword research,
+                    basic HTML, CSS, JavaScript and video editing.
+
+                    <br><br>
+
+                    Along with my digital marketing learning, I have
+                    around one year of sales experience. This has helped
+                    me develop communication, customer handling,
+                    enquiry management and relationship-building skills.
+
+                    <br><br>
+
+                    I am interested in building my career in Digital
+                    Marketing, SEO and website content optimisation.
+                </p>
+            </div>
+
+            <div class="facts">
+                <div class="fact">
+                    <strong>1 Year</strong>
+                    <span>Digital Marketing Course</span>
+                </div>
+
+                <div class="fact">
+                    <strong>1 Year</strong>
+                    <span>Sales Experience</span>
+                </div>
+
+                <div class="fact">
+                    <strong>SEO</strong>
+                    <span>On-Page & Off-Page</span>
+                </div>
+
+                <div class="fact">
+                    <strong>Web</strong>
+                    <span>HTML, CSS & JavaScript Basics</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+
+<section class="skills-section" id="skills">
+    <div class="container">
+
+        <div class="section-heading">
+            <small>My capabilities</small>
+            <h2>Professional Skills</h2>
+            <p>Skills developed through my course learning and practical work.</p>
+        </div>
+
+        <div class="skills-grid">
+
+            <div class="skill-card">
+                <h3>On-Page SEO</h3>
+                <p>Title tags, meta descriptions, headings and content optimisation basics.</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Off-Page SEO</h3>
+                <p>Understanding backlinks, link-building concepts and website authority.</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Keyword Research</h3>
+                <p>Basic keyword research and understanding search intent.</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>HTML & CSS</h3>
+                <p>Basic website structure, styling and webpage layout.</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>JavaScript</h3>
+                <p>Basic JavaScript concepts and simple webpage interactions.</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Video Editing</h3>
+                <p>Editing and preparing engaging digital video content.</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Digital Marketing</h3>
+                <p>Understanding digital marketing fundamentals and online promotion.</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Communication</h3>
+                <p>Customer interaction, enquiry handling and professional communication.</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>MS Office</h3>
+                <p>Basic working knowledge of Excel and PowerPoint.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- EXPERIENCE -->
+
+<section id="experience">
+    <div class="container">
+
+        <div class="section-heading">
+            <small>My professional journey</small>
+            <h2>Work Experience</h2>
+        </div>
+
+        <div class="card">
+
+            <div class="experience-list">
+
+                <div class="experience-item">
+                    <h3>Tele Counselor</h3>
+                    <strong>SkillCircle</strong>
+                    <p>
+                        Communicating with prospective learners,
+                        handling enquiries, explaining course-related
+                        information and maintaining customer follow-ups.
+                    </p>
+                </div>
+
+                <div class="experience-item">
+                    <h3>Admission Support Officer</h3>
+                    <strong>AESL – Aakash Educational Services Limited</strong>
+                    <p>
+                        Supporting admission-related enquiries,
+                        communicating with customers and assisting
+                        them through the admission process.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section class="projects-section" id="projects">
+    <div class="container">
+
+        <div class="section-heading">
+            <small>My practical learning</small>
+            <h2>Projects & Portfolio Work</h2>
+            <p>Add your actual project links and screenshots in these cards.</p>
+        </div>
+
+        <div class="projects-grid">
+
+            <div class="project-card">
+                <span class="project-number">PROJECT 01</span>
+                <h3>Website Development</h3>
+                <p>
+                    A website created using HTML and CSS,
+                    demonstrating basic webpage structure,
+                    layout and design skills.
+                </p>
+            </div>
+
+            <div class="project-card">
+                <span class="project-number">PROJECT 02</span>
+                <h3>SEO Practice</h3>
+                <p>
+                    Add your SEO practice work, including
+                    keyword research, meta tags and
+                    on-page optimisation examples.
+                </p>
+            </div>
+
+            <div class="project-card">
+                <span class="project-number">PROJECT 03</span>
+                <h3>Video Editing</h3>
+                <p>
+                    Add your video editing samples,
+                    short-form content or other creative
+                    projects here.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact-section" id="contact">
+    <div class="container">
+
+        <div class="section-heading">
+            <small>Let's connect</small>
+            <h2>Contact Me</h2>
+            <p>
+                I am interested in opportunities in Digital Marketing,
+                SEO and related entry-level roles.
+            </p>
+        </div>
+
+        <div class="contact-box">
+            <p><strong>Name:</strong> Kuldeep Kour</p>
+            <p><strong>Email:</strong> Add your email address</p>
+            <p><strong>Phone:</strong> Add your phone number</p>
+            <p><strong>LinkedIn:</strong> Add your LinkedIn profile link</p>
+            <p><strong>Location:</strong> Add your city</p>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    © 2026 Kuldeep Kour | Digital Marketing Portfolio
+</footer>
+
+</body>
+</html>

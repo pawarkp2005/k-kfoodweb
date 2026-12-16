@@ -1,0 +1,1296 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K&K Food | Delicious Food</title>
+
+<style>
+
+/* GENERAL CSS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    color: #222;
+    line-height: 1.6;
+    background: #fff;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 50px 20px;
+}
+
+.section-title {
+    font-size: 30px;
+    border-bottom: 2px solid #d62828;
+    padding-bottom: 12px;
+    margin-bottom: 30px;
+}
+
+/* NAVBAR */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 30px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.15);
+    z-index: 1000;
+}
+
+.navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #d62828;
+    text-decoration: none;
+    line-height: 28px;
+}
+
+.navbar-brand img {
+    width: 52px;
+    height: 52px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    flex-shrink: 0;
+}
+
+.navbar-links a {
+    text-decoration: none;
+    color: #222;
+    margin-left: 22px;
+    font-size: 15px;
+}
+
+.navbar-links a:hover {
+    color: #d62828;
+}
+
+/* HERO SECTION */
+
+.hero {
+    margin-top: 60px;
+    height: 530px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 1;
+}
+
+/* Soft dark overlay: keeps the banner image visible while making text pop */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.52) 0%,
+        rgba(0, 0, 0, 0.34) 50%,
+        rgba(0, 0, 0, 0.52) 100%
+    );
+    z-index: 1;
+}
+
+.hero-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    width: 90%;
+    text-align: center;
+    color: white;
+    z-index: 2;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+}
+
+.hero-content h1 {
+    font-size: 52px;
+    margin-bottom: 15px;
+}
+
+.hero-content h1 span {
+    background: #d62828;
+    padding: 5px 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.28);
+}
+
+.hero-content p {
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+.hero-btn {
+    display: inline-block;
+    background: #d62828;
+    color: white;
+    padding: 12px 28px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.hero-btn:hover {
+    background: #a71919;
+}
+
+/* HOME MENU CATEGORIES */
+
+.menu-subtitle {
+    color: #666;
+    margin-top: -18px;
+    margin-bottom: 30px;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 22px;
+}
+
+.category-card {
+    text-decoration: none;
+    color: #222;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,.12);
+    transition: .3s;
+    cursor: pointer;
+}
+
+.category-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 22px rgba(0,0,0,.2);
+}
+
+.category-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+}
+
+.category-info {
+    padding: 20px;
+    text-align: center;
+}
+
+.category-info h3 {
+    color: #d62828;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.category-info p {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.category-info span {
+    display: inline-block;
+    background: #d62828;
+    color: white;
+    padding: 9px 18px;
+    border-radius: 5px;
+}
+
+/* FOOD DETAIL PAGES */
+
+.food-page {
+    display: none;
+    padding-top: 90px;
+    min-height: 80vh;
+}
+
+.food-page.active {
+    display: block;
+}
+
+.back-menu {
+    display: inline-block;
+    text-decoration: none;
+    color: #d62828;
+    font-weight: bold;
+    margin-bottom: 20px;
+    cursor: pointer;
+}
+
+.food-variants {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.variant-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 14px rgba(0,0,0,.12);
+    transition: .3s;
+}
+
+.variant-card:hover {
+    transform: translateY(-5px);
+}
+
+.variant-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.variant-info {
+    padding: 18px;
+}
+
+.variant-info h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.variant-info p {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.food-tag {
+    display: inline-block;
+    background: #fff0e8;
+    color: #d62828;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.variant-price {
+    color: #d62828;
+    font-size: 19px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.size-options {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 12px;
+}
+
+.size-options span {
+    background: #f3f3f3;
+    padding: 7px;
+    border-radius: 5px;
+    font-size: 13px;
+    text-align: center;
+    flex: 1;
+}
+
+/* ABOUT SECTION */
+
+.about {
+    background: #f8f8f8;
+}
+
+.about-content {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.about-content img {
+    width: 45%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.about-text {
+    flex: 1;
+}
+
+.about-text h3 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.about-text p {
+    color: #555;
+    margin-bottom: 15px;
+}
+
+/* WHY CHOOSE US */
+
+.feature {
+    text-align: center;
+    padding: 25px;
+    background: #f8f8f8;
+    border-radius: 8px;
+}
+
+.feature h3 {
+    color: #d62828;
+    margin-bottom: 8px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 18px;
+}
+
+/* CONTACT */
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.btn-send {
+    background: #d62828;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* FOOTER */
+
+footer {
+    background: #171717;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+footer h2 {
+    color: #ffcc33;
+    margin-bottom: 8px;
+}
+
+footer p {
+    color: #ddd;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+    margin: 0 8px;
+}
+
+/* LOCATION / GOOGLE MAP */
+.location-section {
+    background: #f8f8f8;
+}
+.map-wrapper {
+    width: 100%;
+    height: 360px;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.12);
+    border: 1px solid #ddd;
+}
+.map-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* SOCIAL MEDIA ICONS */
+.social-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin: 18px 0;
+}
+.social-links a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    border: 1px solid #777;
+    border-radius: 50%;
+    color: #fff;
+    transition: .3s ease;
+}
+.social-links a:hover {
+    background: #d62976;
+    border-color: #d62976;
+    transform: translateY(-3px);
+}
+.social-links svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+    .category-grid,
+    .feature-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .food-variants {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px) {
+    .navbar {
+        padding: 12px;
+        flex-wrap: wrap;
+    }
+
+    .navbar-links {
+        margin-top: 8px;
+    }
+
+    .navbar-links a {
+        margin-left: 8px;
+        font-size: 12px;
+    }
+
+    .hero {
+        height: 400px;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    .category-grid,
+    .food-variants,
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-content {
+        flex-direction: column;
+    }
+
+    .about-content img {
+        width: 100%;
+    }
+}
+
+
+
+/* FLOATING SOCIAL + LOCATION BUTTONS */
+.floating-action {
+    position: fixed;
+    right: 22px;
+    z-index: 2000;
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #fff;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(0,0,0,.25);
+    transition: transform .3s ease, filter .3s ease;
+}
+.floating-action:hover { transform: translateY(-3px); filter: brightness(1.08); }
+.floating-action svg { width: 26px; height: 26px; fill: currentColor; }
+.instagram-float { bottom: 90px; background: #D62976; }
+@media (max-width: 600px) {
+    .floating-action { right: 15px; width: 48px; height: 48px; }
+    .instagram-float { bottom: 90px; }
+}
+
+/* FLOATING WHATSAPP INQUIRY BUTTON */
+.whatsapp-float {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 2000;
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: #25D366;
+    color: #fff;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.whatsapp-float:hover {
+    background: #1ebe5d;
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+.whatsapp-float svg {
+    width: 26px;
+    height: 26px;
+    fill: currentColor;
+    flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+    .whatsapp-float {
+        right: 15px;
+        bottom: 15px;
+        width: 48px;
+        height: 48px;
+        padding: 0;
+    }
+
+    .whatsapp-float span {
+        display: none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+    <a href="#home" class="navbar-brand">
+        <img src="kklogo.jpeg" alt="K&K Food Logo">
+        <span>K&K FOOD</span>
+    </a>
+
+    <div class="navbar-links">
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero" id="home">
+
+    <img src="kkbanner.jpg" alt="K&K Food">
+
+    <div class="hero-content">
+        <h1>Welcome to <span>K&K FOOD</span></h1>
+        <p>Fresh Food, Great Taste & Happiness in Every Bite!</p>
+        <a href="#menu" class="hero-btn">Explore Our Menu</a>
+    </div>
+
+</header>
+
+<!-- MAIN MENU -->
+
+<main class="container" id="menu">
+
+    <h2 class="section-title">Explore Our Menu</h2>
+
+    <p class="menu-subtitle">
+        Choose your favourite category and enjoy delicious food!
+    </p>
+
+    <div class="category-grid">
+
+        <a href="#pizza" class="category-card">
+            <img src="kk special pizza.avif" alt="Pizza">
+            <div class="category-info">
+                <h3>Pizza</h3>
+                <p>Small, Medium & Large delicious pizzas.</p>
+                <span>Explore Pizza →</span>
+            </div>
+        </a>
+
+        <a href="#burger" class="category-card">
+            <img src="cheesy burger.avif" alt="Burger">
+            <div class="category-info">
+                <h3>Burgers</h3>
+                <p>Fresh, tasty and delicious burgers.</p>
+                <span>Explore Burgers →</span>
+            </div>
+        </a>
+
+        
+        <a href="#fries" class="category-card">
+            <img src="peri peri fries.avif" alt="Fries">
+            <div class="category-info">
+                <h3>French Fries</h3>
+                <p>Classic and spicy Peri Peri fries.</p>
+                <span>Explore Fries →</span>
+            </div>
+        </a>
+
+        <a href="#combos" class="category-card">
+            <img src="combo.avif" alt="Combos">
+            <div class="category-info">
+                <h3>Combos</h3>
+                <p>Enjoy delicious food combinations.</p>
+                <span>Explore Combos →</span>
+            </div>
+        </a>
+
+    </div>
+</main>
+
+<!-- PIZZA PAGE -->
+
+<section class="food-page container" id="pizza">
+
+    <a href="#menu" class="back-menu">← Back to Menu</a>
+
+    <h2 class="section-title">Our Delicious Pizzas</h2>
+
+    <div class="food-variants">
+
+        <div class="variant-card">
+            <img src="tandoori paneer.avif" alt="Tandoori Paneer Pizza">
+            <div class="variant-info">
+                <span class="food-tag">Bestseller</span>
+                <h3>Tandoori Paneer Pizza</h3>
+                <p>Classic cheese pizza with fresh toppings.</p>
+                <div class="size-options">
+                    <span>Small</span>
+                    <span>Medium</span>
+                </div>
+                <div class="variant-price">₹149 / ₹199 </div>
+            </div>
+        </div>
+
+        <div class="variant-card">
+            <img src="kk special pizza.avif" alt="K&K Special Pizza">
+            <div class="variant-info">
+                <span class="food-tag">Popular</span>
+                <h3>K&K Special Pizza</h3>
+                <p>Loaded with fresh vegetables and cheese.</p>
+                <div class="size-options">
+                    <span>Small</span>
+                    <span>Medium</span>
+                </div>
+                <div class="variant-price">₹169 / ₹259 </div>
+            </div>
+        </div>
+
+        <div class="variant-card">
+            <img src="margherita.avif" alt="Margherita Pizza">
+            <div class="variant-info">
+                <span class="food-tag">Special</span>
+                <h3>Margherita Pizza</h3>
+                <p>Extra cheesy pizza with delicious toppings.</p>
+                <div class="size-options">
+                    <span>Small</span>
+                    <span>Medium</span>
+                </div>
+                <div class="variant-price">₹99 / ₹199 </div>
+            </div>
+        </div>
+
+         <div class="variant-card">
+            <img src="capsicum pizza.avif" alt="Margherita Pizza">
+            <div class="variant-info">
+                <span class="food-tag">Bestseller</span>
+                <h3>Capsicum Pizza</h3>
+                <p>Classic cheese pizza with fresh toppings.</p>
+                <div class="size-options">
+                    <span>Small</span>
+                    <span>Medium</span>
+                </div>
+                <div class="variant-price">₹99 / ₹169 </div>
+            </div>
+        </div>
+
+         <div class="variant-card">
+            <img src="onion pizza.avif" alt="Onion Pizza">
+            <div class="variant-info">
+                <span class="food-tag">Bestseller</span>
+                <h3>Onion Pizza</h3>
+                <p>Classic cheese pizza with fresh Onion toppings.</p>
+                <div class="size-options">
+                    <span>Small</span>
+                    <span>Medium</span>
+                </div>
+                <div class="variant-price">₹99 / ₹169 </div>
+            </div>
+        </div>
+
+         <div class="variant-card">
+            <img src="corn pizza.avif" alt="Corn Pizza">
+            <div class="variant-info">
+                <span class="food-tag">Bestseller</span>
+                <h3>Corn Pizza</h3>
+                <p>Classic cheese pizza with fresh toppings.</p>
+                <div class="size-options">
+                    <span>Small</span>
+                    <span>Medium</span>
+                </div>
+                <div class="variant-price">₹99 / ₹169 </div>
+            </div>
+        </div>
+
+         <div class="variant-card">
+            <img src="tomato pizza.avif" alt="Tomato Pizza">
+            <div class="variant-info">
+                <span class="food-tag">Bestseller</span>
+                <h3>Tomato Pizza</h3>
+                <p>Classic cheese pizza with fresh tomato toppings.</p>
+                <div class="size-options">
+                    <span>Small</span>
+                    <span>Medium</span>
+                </div>
+                <div class="variant-price">₹99 / ₹169 </div>
+            </div>
+        </div>
+
+
+         <div class="variant-card">
+            <img src="punjabi special pizza.avif" alt="Punjabi Special Pizza">
+            <div class="variant-info">
+                <span class="food-tag">Bestseller</span>
+                <h3>Punjabi's Special Pizza</h3>
+                <p>Classic cheese pizza with fresh toppings.</p>
+                <div class="size-options">
+                    <span>Small</span>
+                    <span>Medium</span>
+                </div>
+                <div class="variant-price">₹179 / ₹229 </div>
+            </div>
+        </div>
+
+         <div class="variant-card">
+            <img src="peri peri veggie pizza.avif" alt="Peri Peri Veggie Pizza">
+            <div class="variant-info">
+                <span class="food-tag">Bestseller</span>
+                <h3>Peri Peri Veggie Pizza</h3>
+                <p>Classic cheese pizza with fresh toppings.</p>
+                <div class="size-options">
+                    <span>Small</span>
+                    <span>Medium</span>
+                </div>
+                <div class="variant-price">₹139 / ₹179 </div>
+            </div>
+        </div>
+
+         <div class="variant-card">
+            <img src="veggie makhni cheesy pizza.avif" alt="Veggie Makhni Cheesy Pizza">
+            <div class="variant-info">
+                <span class="food-tag">Bestseller</span>
+                <h3>Veggie Makhni Cheesy Pizza</h3>
+                <p>Classic cheese pizza with fresh toppings.</p>
+                <div class="size-options">
+                    <span>Small</span>
+                    <span>Medium</span>
+                </div>
+                <div class="variant-price">₹179 / ₹229 </div>
+            </div>
+        </div>
+
+         <div class="variant-card">
+            <img src="kk delight night pizza.avif" alt="KK Delight Night Pizza">
+            <div class="variant-info">
+                <span class="food-tag">Bestseller</span>
+                <h3>KK Delight Night Pizza</h3>
+                <p>Classic cheese pizza with fresh toppings.</p>
+                <div class="size-options">
+                    <span>Small</span>
+                    <span>Medium</span>
+                </div>
+                <div class="variant-price">₹139 / ₹189 </div>
+            </div>
+        </div>
+
+         <div class="variant-card">
+            <img src="veggie overloaded pizza.avif" alt="Veggie Overloaded Pizza">
+            <div class="variant-info">
+                <span class="food-tag">Bestseller</span>
+                <h3>Veggie Overloaded Pizza</h3>
+                <p>Classic cheese pizza with fresh toppings.</p>
+                <div class="size-options">
+                    <span>Small</span>
+                    <span>Medium</span>
+                </div>
+                <div class="variant-price">₹179 / ₹259 </div>
+            </div>
+        </div>
+
+         <div class="variant-card">
+            <img src="paneer lababdar cheesy pizza.avif" alt="Paneer Lababdar Cheesy Pizza">
+            <div class="variant-info">
+                <span class="food-tag">Bestseller</span>
+                <h3>Paneer Lababdar Cheesy Pizza</h3>
+                <p>Delicious paneer pizza with extra cheese  .</p>
+                <div class="size-options">
+                    <span>Small</span>
+                    <span>Medium</span>
+                </div>
+                <div class="variant-price">₹169 / ₹229 </div>
+            </div>
+        </div>
+
+         <div class="variant-card">
+            <img src="sahi veggie pizza.avif" alt="Sahi Veggie Pizza">
+            <div class="variant-info">
+                <span class="food-tag">Bestseller</span>
+                <h3>Shahi Veggie Pizza</h3>
+                <p>Classic cheese pizza with fresh mix toppings.</p>
+                <div class="size-options">
+                    <span>Small</span>
+                    <span>Medium</span>
+                </div>
+                <div class="variant-price">₹179 / ₹249 </div>
+            </div>
+        </div>
+
+         <div class="variant-card">
+            <img src="chili mili pizza.avif" alt="Chili MilI Pizza">
+            <div class="variant-info">
+                <span class="food-tag">Bestseller</span>
+                <h3>Chili MilI Pizza</h3>
+                <p>Classic cheese pizza with fresh mix toppings.</p>
+                <div class="size-options">
+                    <span>Medium</span>
+                </div>
+                <div class="variant-price">₹399 </div>
+            </div>
+        </div>
+
+         <div class="variant-card">
+            <img src="punjabi delight night.avif" alt="Punjabi Delight Pizza">
+            <div class="variant-info">
+                <span class="food-tag">Bestseller</span>
+                <h3>Punjabi Delight Night Pizza</h3>
+                <p>Classic cheese pizza with fresh toppings.</p>
+                <div class="size-options">
+                    <span>Small</span>
+                </div>
+                <div class="variant-price">₹299 </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- BURGER PAGE -->
+
+<section class="food-page container" id="burger">
+
+    <a href="#menu" class="back-menu">← Back to Menu</a>
+
+    <h2 class="section-title">Our Delicious Burgers</h2>
+
+    <div class="food-variants">
+
+        <div class="variant-card">
+            <img src="grilled paneer burger.avif" alt="Paneer Burger">
+            <div class="variant-info">
+                <span class="food-tag">Bestseller</span>
+                <h3>Paneer Grilled Burger</h3>
+                <p>Grilled paneer patty with fresh vegetables.</p>
+                <div class="variant-price">₹169</div>
+            </div>
+        </div>
+
+        <div class="variant-card">
+            <img src="veg aloo tikki burger.avif" alt="Veg aloo Tikki Burger">
+            <div class="variant-info">
+                <span class="food-tag">Popular</span>
+                <h3>Veg Aloo Tikki Burger</h3>
+                <p>Delicious vegetable patty with creamy sauce.</p>
+                <div class="variant-price">₹89</div>
+            </div>
+        </div>
+
+        <div class="variant-card">
+            <img src="cheesy burger.avif" alt="Cheesy Burger">
+            <div class="variant-info">
+                <span class="food-tag">Special</span>
+                <h3>Veg Aloo Tikki Cheesy Burger</h3>
+                <p>Crispy aloo tikki with fresh lettuce and sauce.</p>
+                <div class="variant-price">₹129</div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- FRIES PAGE -->
+
+<section class="food-page container" id="fries">
+
+    <a href="#menu" class="back-menu">← Back to Menu</a>
+
+    <h2 class="section-title">Our Crispy French Fries</h2>
+
+    <div class="food-variants">
+
+        <div class="variant-card">
+            <img src="fries.avif" alt="Classic Fries">
+            <div class="variant-info">
+                <span class="food-tag">Classic</span>
+                <h3>Classic French Fries</h3>
+                <p>Golden, crispy and perfectly salted fries.</p>
+                <div class="size-options">
+                    <span>Quarter</span>
+                    <span>Half</span>
+                    <span>Full</span>
+                </div>
+                <div class="variant-price">₹79 / ₹99 / ₹169 </div>
+            </div>
+        </div>
+
+        <div class="variant-card">
+            <img src="peri peri fries.avif" alt="Peri Peri Fries">
+            <div class="variant-info">
+                <span class="food-tag">Spicy Special</span>
+                <h3>Peri Peri Fries</h3>
+                <p>Crispy fries tossed in spicy peri peri seasoning.</p>
+                <div class="size-options">
+                    <span>Quarter</span>
+                    <span>Half</span>
+                    <span>Full</span>
+                </div>
+                <div class="variant-price">₹79 / ₹99 / ₹169 </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- COMBOS PAGE -->
+
+<section class="food-page container" id="combos">
+
+    <a href="#menu" class="back-menu">← Back to Menu</a>
+
+    <h2 class="section-title">Our Special Food Combos</h2>
+
+    <div class="food-variants">
+
+        <div class="variant-card">
+            <img src="burger fries combo.avif" alt="Burger Fries Combo">
+            <div class="variant-info">
+                <span class="food-tag">Value Combo</span>
+                <h3>Aloo Tikki Burger Combo</h3>
+                <p>Yummy veg aloo tikki burger with crispy French fries (half).</p>
+                <div class="variant-price">₹179</div>
+            </div>
+        </div>
+
+        <div class="variant-card">
+            <img src="cheesy burger and fries.avif" alt="cheesy burger and fries combo">
+            <div class="variant-info">
+                <span class="food-tag">Special Combo</span>
+                <h3>Veg aloo tikki cheesy burger combo</h3>
+                <p>Yummy veg aloo tikki cheesy burger with crispy peri peri French fries (Half).</p>
+                <div class="variant-price">₹189</div>
+            </div>
+        </div>
+
+        <div class="variant-card">
+            <img src="2 burger and fries.avif" alt="Burger and Fries Combo">
+            <div class="variant-info">
+                <span class="food-tag">Popular Combo</span>
+                <h3>2 Burgers + French Fries</h3>
+                <p>2 Aloo tikki burgers with Peri Peri french fries(Half) combo</p>
+                <div class="variant-price">₹229</div>
+            </div>
+        </div>
+
+        <div class="variant-card">
+            <img src="veg combo.avif" alt="Veg Combo">
+            <div class="variant-info">
+                <span class="food-tag">Popular Combo</span>
+                <h3>Veg Combo</h3>
+                <p>(veg preparation) Veg K&K special pizza (6 inches) with Grilled Paneer burger.</p>
+                <div class="variant-price">₹229</div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT SECTION -->
+
+<section class="about" id="about">
+
+    <div class="container">
+
+        <h2 class="section-title">About K&K Food</h2>
+
+        <div class="about-content">
+
+            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5" alt="Restaurant">
+
+            <div class="about-text">
+
+                <h3>Good Food, Good Mood!</h3>
+
+                <p>
+                    Welcome to K&K Food, where delicious flavours
+                    meet quality ingredients. We believe that
+                    great food brings people together.
+                </p>
+
+                <p>
+                    From tasty pizzas and juicy burgers to crispy
+                    fries and special combos, we aim to make every
+                    meal a memorable experience.
+                </p>
+
+                <a href="#menu" class="hero-btn">Explore Menu</a>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+
+<section class="container">
+
+    <h2 class="section-title">Why Choose K&K Food?</h2>
+
+    <div class="feature-grid">
+
+        <div class="feature">
+            <h3>Fresh Ingredients</h3>
+            <p>Quality ingredients in every meal.</p>
+        </div>
+
+        <div class="feature">
+            <h3>Great Taste</h3>
+            <p>Delicious flavours you'll love.</p>
+        </div>
+
+        <div class="feature">
+            <h3>Quality Food</h3>
+            <p>We focus on quality and freshness.</p>
+        </div>
+
+        <div class="feature">
+            <h3>Fast Service</h3>
+            <p>Friendly and quick customer service.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="container" id="contact">
+
+    <h2 class="section-title">Contact Us</h2>
+
+    <p style="margin-bottom:20px;">
+        Have a question? Get in touch with K&K Food!
+    </p>
+
+    <form action="https://formsubmit.co/pawarkp2005@gmail.com" method="POST">
+
+        <!-- FormSubmit email settings -->
+        <input type="hidden" name="_subject" value="New K&K Food Website Inquiry">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" style="display:none">
+
+        <div class="form-group">
+            <input class="form-control" type="text" name="name"
+            placeholder="Your Name" autocomplete="name" required>
+        </div>
+
+        <div class="form-group">
+            <input class="form-control" type="email" name="email"
+            placeholder="Your Email" autocomplete="email" required>
+        </div>
+
+        <div class="form-group">
+            <input class="form-control" type="text" name="subject"
+            placeholder="Subject" required>
+        </div>
+
+        <div class="form-group">
+            <textarea class="form-control" name="message" rows="5"
+            placeholder="Your Message" required></textarea>
+        </div>
+
+        <button type="submit" class="btn-send">
+            SEND MESSAGE
+        </button>
+
+    </form>
+</section>
+
+<!-- GOOGLE MAP / LOCATION -->
+<section class="location-section" id="location">
+    <div class="container">
+        <h2 class="section-title">Find Us</h2>
+        <p style="margin-bottom:20px; color:#555; text-align:center;">
+            Visit K&amp;K Food. Our exact map location will be updated here.
+        </p>
+        <div class="map-wrapper">
+            <!-- TEMPORARY MAP: replace K&K Food in this URL with the exact shop address once provided -->
+            <iframe
+                src="https://www.google.com/maps?q=K%26K%20Food&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+                title="K&K Food Google Map Location">
+            </iframe>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>K&K FOOD</h2>
+
+    <p>Fresh Food, Great Taste & Happiness!</p>
+
+    <p style="margin:15px 0;">
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </p>
+
+    <p>© 2026 K&K Food. All Rights Reserved.</p>
+
+</footer>
+
+
+
+<!-- FLOATING INSTAGRAM BUTTON -->
+<a href="https://www.instagram.com/YOUR_INSTAGRAM_USERNAME/"
+   class="floating-action instagram-float"
+   target="_blank" rel="noopener noreferrer"
+   aria-label="Open K&K Food Instagram" title="Instagram">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8zm4.2 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.2-3.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/>
+    </svg>
+</a>
+
+<!-- FLOATING WHATSAPP INQUIRY BUTTON -->
+<a
+    href="https://wa.me/918265847193?text=Hello%20K%26K%20Food%2C%20I%20would%20like%20to%20make%20an%20inquiry."
+    class="whatsapp-float"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with K&K Food on WhatsApp"
+>
+    <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path d="M16.02 3C8.85 3 3.02 8.78 3.02 15.9c0 2.28.61 4.5 1.77 6.45L3 29l6.84-1.78a13.1 13.1 0 0 0 6.18 1.55h.01c7.16 0 12.99-5.78 13-12.89A12.76 12.76 0 0 0 25.2 6.7 12.96 12.96 0 0 0 16.02 3zm0 23.58h-.01c-1.91 0-3.78-.51-5.41-1.48l-.39-.23-4.06 1.06 1.08-3.92-.25-.4a10.58 10.58 0 0 1-1.64-5.71c0-5.88 4.81-10.66 10.69-10.66 2.85 0 5.53 1.1 7.55 3.1a10.55 10.55 0 0 1 3.12 7.52c0 5.88-4.81 10.66-10.68 10.66zm5.87-7.98c-.32-.16-1.9-.93-2.2-1.03-.3-.11-.51-.16-.73.16-.22.32-.84 1.03-1.03 1.24-.19.22-.38.24-.7.08-.32-.16-1.35-.49-2.57-1.55-.95-.82-1.59-1.83-1.78-2.15-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.22.05-.4-.03-.57-.08-.16-.73-1.75-1-2.39-.26-.63-.53-.54-.73-.55h-.62c-.22 0-.57.08-.86.4-.3.32-1.13 1.1-1.13 2.69 0 1.59 1.16 3.12 1.32 3.34.16.22 2.28 3.47 5.52 4.87.77.33 1.37.53 1.84.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.3-.21-.62-.37z"/>
+    </svg>
+    <span></span>
+</a>
+
+<!-- JAVASCRIPT: CATEGORY PAGE NAVIGATION -->
+
+<script>
+
+function showPage() {
+
+    const page = window.location.hash;
+
+    document.querySelectorAll(".food-page").forEach(section => {
+        section.classList.remove("active");
+    });
+
+    if (["#pizza", "#burger", "#fries", "#combos"].includes(page)) {
+
+        document.querySelector(page).classList.add("active");
+
+        document.querySelector("#menu").style.display = "none";
+        document.querySelector(".hero").style.display = "none";
+        document.querySelector(".about").style.display = "none";
+
+        document.querySelectorAll(".food-page").forEach(section => {
+            if (section.id !== page.substring(1)) {
+                section.style.display = "none";
+            } else {
+                section.style.display = "block";
+            }
+        });
+
+        document.querySelectorAll(".container").forEach(section => {
+            if (
+                section.id === "menu" ||
+                section.id === "contact"
+            ) {
+                section.style.display = "none";
+            }
+        });
+
+    } else {
+
+        document.querySelector("#menu").style.display = "block";
+        document.querySelector(".hero").style.display = "block";
+        document.querySelector(".about").style.display = "block";
+
+        document.querySelectorAll(".food-page").forEach(section => {
+            section.style.display = "none";
+        });
+
+        document.querySelectorAll(".container").forEach(section => {
+            if (section.id === "menu" || section.id === "contact") {
+                section.style.display = "block";
+            }
+        });
+    }
+}
+
+window.addEventListener("hashchange", showPage);
+window.addEventListener("DOMContentLoaded", showPage);
+
+</script>
+
+</body>
+</html>
