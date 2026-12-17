@@ -76,6 +76,25 @@ body {
     color: #d62828;
 }
 
+/* Mobile Hero Heading */
+
+@media (max-width: 768px) {
+
+    .hero-content h1 {
+        text-align: center;
+    }
+
+    .hero-content h1 .mobile-heading {
+        display: block;
+        width: fit-content;
+        max-width: 100%;
+        margin: 8px auto 0;
+        box-sizing: border-box;
+        white-space: nowrap;
+    }
+
+}
+
 /* HERO SECTION */
 
 .hero {
